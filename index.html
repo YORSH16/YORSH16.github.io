@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jorge Isaac Barrantes | Data Science & BI Analyst</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-card: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+        
+        /* Header / Hero */
+        header { padding: 4rem 0 3rem; border-bottom: 1px solid var(--border); }
+        .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
+        h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+        .subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; }
+        .bio { color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; margin-bottom: 2rem; }
+        
+        .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn { padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; }
+        .btn-primary { background: var(--accent); color: #0f172a; }
+        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+        .btn-outline { border: 1px solid var(--border); color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Sections */
+        section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        
+        /* Skills */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+        .skill-tag { background: var(--bg-card); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.9rem; color: var(--text-primary); }
+
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--text-primary); }
+        .card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.25rem; }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+        .card-tag { font-size: 0.75rem; background: rgba(148, 163, 184, 0.12); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 4px; }
+        .card-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
+        .card-link:hover { text-decoration: underline; }
+
+        /* Experience & Education */
+        .timeline-item { margin-bottom: 1.75rem; }
+        .timeline-header { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; }
+        .timeline-title { font-weight: 700; font-size: 1.1rem; }
+        .timeline-date { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
+        .timeline-org { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .timeline-item ul { padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.95rem; }
+        .timeline-item li { margin-bottom: 0.35rem; }
+
+        footer { text-align: center; padding: 2.5rem 0; color: var(--text-secondary); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="badge">Open to Data Science & BI Opportunities</span>
+            <h1>Jorge Isaac Barrantes Rojas</h1>
+            <p class="subtitle">Data Science Engineer & Business Intelligence Analyst</p>
+            <p class="bio">
+                Transforming complex retail and financial datasets into automated ETL pipelines, predictive machine learning models, and executive Power BI dashboards. Currently pursuing a Master's in Business Intelligence and AI Applied to Business.
+            </p>
+            <div class="links">
+                <a href="https://www.linkedin.com/in/jorge-isaac-barrantes-data/" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
+                <a href="https://github.com/YORSH16" target="_blank" class="btn btn-outline">GitHub</a>
+                <a href="mailto:jorgeisaacbarrantes@gmail.com" class="btn btn-outline">Contact Me</a>
+            </div>
+        </header>
+
+        <section id="projects">
+            <h2>Featured Data Science Projects</h2>
+            <div class="projects-grid">
+                <article class="card">
+                    <div>
+                        <h3>Retail Demand Forecasting & Inventory Optimization</h3>
+                        <p>Time-series and gradient boosting pipeline to predict SKU-level retail sales and optimize reorder points, minimizing stockouts and overstock costs.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">XGBoost</span>
+                            <span class="card-tag">Prophet</span>
+                            <span class="card-tag">Streamlit</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Automated Financial & Macroeconomic ETL Pipeline</h3>
+                        <p>End-to-end automated workflow extracting exchange rate and market indicators via APIs, performing data quality validation, and feeding a live analytical dashboard.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">SQL</span>
+                            <span class="card-tag">Python</span>
+                            <span class="card-tag">GitHub Actions</span>
+                            <span class="card-tag">Power BI</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                </article>
+
+                <article class="card">
+                    <div>
+                        <h3>Credit Risk & Fraud Classification with Explainable AI</h3>
+                        <p>Imbalanced classification model evaluating default risk in banking datasets, utilizing SMOTE resampling and SHAP values to explain feature impact to business stakeholders.</p>
+                        <div class="card-tags">
+                            <span class="card-tag">Scikit-Learn</span>
+                            <span class="card-tag">SHAP</span>
+                            <span class="card-tag">Pandas</span>
+                            <span class="card-tag">Jupyter</span>
+                        </div>
+                    </div>
+                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                </article>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Experience</h2>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Business Intelligence Analyst</span>
+                    <span class="timeline-date">Jan 2025 – Present</span>
+                </div>
+                <div class="timeline-org">Samsung</div>
+                <ul>
+                    <li>Developed and maintained automated ETL pipelines using Python and Power Query to clean, normalize, and integrate retail sales and inventory datasets.</li>
+                    <li>Designed interactive Power BI dashboards tracking KPIs, sell-in/sell-out trends, and inventory health to support executive decision-making.</li>
+                </ul>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Banking Databases Intern</span>
+                    <span class="timeline-date">Sep 2022 – Nov 2022</span>
+                </div>
+                <div class="timeline-org">Babel</div>
+                <ul>
+                    <li>Queried and structured core banking data using IBM AS400 and SQL to support financial reporting and data quality initiatives.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education & Languages</h2>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Master's in Business Intelligence and AI Applied to Business</span>
+                    <span class="timeline-date">Sep 2026 – Present</span>
+                </div>
+                <div class="timeline-org">EUDE Business School, Madrid, Spain</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Bachelor's in Data Science Engineering</span>
+                    <span class="timeline-date">2021 – 2026</span>
+                </div>
+                <div class="timeline-org">LEAD University, Costa Rica</div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-header">
+                    <span class="timeline-title">Data Analysis Technician</span>
+                    <span class="timeline-date">2020 – 2021</span>
+                </div>
+                <div class="timeline-org">Tecnológico de Costa Rica (TEC)</div>
+            </div>
+        </section>
+
+        <section id="skills" style="border-bottom: none;">
+            <h2>Technical Stack</h2>
+            <div class="skills-grid">
+                <span class="skill-tag">Python (Pandas, NumPy, Scikit-Learn)</span>
+                <span class="skill-tag">SQL & Relational Databases</span>
+                <span class="skill-tag">Power BI & Power Query</span>
+                <span class="skill-tag">Tableau</span>
+                <span class="skill-tag">ETL & Data Quality</span>
+                <span class="skill-tag">Machine Learning & PCA</span>
+                <span class="skill-tag">Predictive Analytics</span>
+                <span class="skill-tag">R & Jupyter</span>
+                <span class="skill-tag">HTML / CSS / JavaScript</span>
+                <span class="skill-tag">English (C1) · German (B1)</span>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Jorge Isaac Barrantes Rojas · Built & hosted for free with GitHub Pages</p>
+        </footer>
+    </div>
+</body>
+</html>m,
