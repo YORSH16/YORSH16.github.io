@@ -6,77 +6,273 @@
     <title>Jorge Isaac Barrantes | Data Science & BI Analyst</title>
     <style>
         :root {
-            --bg-primary: #0f172a;
-            --bg-card: #1e293b;
+            --bg-primary: #0b1120;
+            --bg-secondary: #0f172a;
+            --bg-card: rgba(30, 41, 59, 0.7);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --border: #334155;
+            --accent-glow: rgba(56, 189, 248, 0.25);
+            --accent-hover: #0ea5e9;
+            --border: rgba(148, 163, 184, 0.15);
+            --success: #10b981;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; }
-        .container { max-width: 1000px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-primary);
+            background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 50%);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11, 17, 32, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .nav-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: var(--text-primary);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .nav-logo span { color: var(--accent); }
+        .nav-links { display: flex; gap: 1.5rem; }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        .container { max-width: 1000px; margin: 0 auto; padding: 1rem 1.5rem 2rem; }
         
         /* Header / Hero */
-        header { padding: 4rem 0 3rem; border-bottom: 1px solid var(--border); }
-        .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem; }
-        h1 { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+        header { padding: 4.5rem 0 3.5rem; border-bottom: 1px solid var(--border); }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--accent);
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+        }
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent);
+        }
+        h1 { font-size: 2.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.5rem; line-height: 1.15; }
         .subtitle { font-size: 1.25rem; color: var(--accent); font-weight: 500; margin-bottom: 1.25rem; }
-        .bio { color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; margin-bottom: 2rem; }
+        .bio { color: var(--text-secondary); max-width: 720px; font-size: 1.05rem; margin-bottom: 2.25rem; }
         
-        .links { display: flex; gap: 1rem; flex-wrap: wrap; }
-        .btn { padding: 0.65rem 1.25rem; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s; }
-        .btn-primary { background: var(--accent); color: #0f172a; }
-        .btn-primary:hover { background: var(--accent-hover); color: #fff; }
-        .btn-outline { border: 1px solid var(--border); color: var(--text-primary); }
-        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        /* Enhanced Buttons */
+        .links { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.7rem 1.3rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn svg { width: 17px; height: 17px; transition: transform 0.2s; }
+        .btn:hover svg { transform: scale(1.1); }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #0284c7 100%);
+            color: #0b1120;
+            border: 1px solid transparent;
+            box-shadow: 0 4px 14px var(--accent-glow);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.4);
+        }
+
+        .btn-outline {
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            backdrop-filter: blur(8px);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.08);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .btn-copied {
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+            background: rgba(16, 185, 129, 0.1) !important;
+        }
 
         /* Sections */
-        section { padding: 3rem 0; border-bottom: 1px solid var(--border); }
-        h2 { font-size: 1.5rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem; }
+        section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+        h2 { font-size: 1.55rem; font-weight: 700; margin-bottom: 1.75rem; letter-spacing: -0.02em; }
         
-        /* Skills */
-        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-        .skill-tag { background: var(--bg-card); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 6px; font-size: 0.9rem; color: var(--text-primary); }
-
         /* Projects */
-        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.5rem; }
-        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
-        .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-        .card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--text-primary); }
-        .card p { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.25rem; }
-        .card-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
-        .card-tag { font-size: 0.75rem; background: rgba(148, 163, 184, 0.12); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 4px; }
-        .card-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; font-weight: 600; }
-        .card-link:hover { text-decoration: underline; }
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.6rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
+        .card-status {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            background: rgba(148, 163, 184, 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.85rem;
+        }
+        .card h3 { font-size: 1.18rem; margin-bottom: 0.75rem; color: var(--text-primary); line-height: 1.35; }
+        .card p { color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 1.35rem; }
+        .card-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.5rem; }
+        .card-tag { font-size: 0.76rem; font-weight: 500; background: rgba(56, 189, 248, 0.1); color: var(--accent); padding: 0.25rem 0.65rem; border-radius: 6px; }
+        .card-footer {
+            display: flex;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: opacity 0.2s;
+        }
+        .card-link:hover { opacity: 0.8; text-decoration: underline; }
 
-        /* Experience & Education */
-        .timeline-item { margin-bottom: 1.75rem; }
-        .timeline-header { display: flex; justify-content: space-between; flex-wrap: wrap; margin-bottom: 0.35rem; }
+        /* Experience & Education Timeline */
+        .timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; margin-left: 0.4rem; }
+        .timeline-item { position: relative; margin-bottom: 2rem; }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.88rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--bg-primary);
+        }
+        .timeline-header { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.3rem; }
         .timeline-title { font-weight: 700; font-size: 1.1rem; }
-        .timeline-date { color: var(--accent); font-size: 0.9rem; font-weight: 500; }
-        .timeline-org { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.5rem; }
+        .timeline-date { color: var(--accent); font-size: 0.88rem; font-weight: 600; }
+        .timeline-org { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 0.6rem; font-weight: 500; }
         .timeline-item ul { padding-left: 1.2rem; color: var(--text-secondary); font-size: 0.95rem; }
-        .timeline-item li { margin-bottom: 0.35rem; }
+        .timeline-item li { margin-bottom: 0.4rem; }
 
-        footer { text-align: center; padding: 2.5rem 0; color: var(--text-secondary); font-size: 0.9rem; }
+        /* Skills */
+        .skills-grid { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+        .skill-tag {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            transition: border-color 0.2s, transform 0.2s;
+        }
+        .skill-tag:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 2.5rem 0; color: var(--text-secondary); font-size: 0.88rem; }
+
+        @media (max-width: 640px) {
+            h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+        }
     </style>
 </head>
 <body>
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="nav-logo">Jorge Barrantes<span>.data</span></a>
+            <div class="nav-links">
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Stack</a>
+            </div>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
-            <span class="badge">Open to Data Science & BI Opportunities</span>
+            <span class="badge"><span class="pulse-dot"></span> Open to Data Science & BI Opportunities</span>
             <h1>Jorge Isaac Barrantes Rojas</h1>
             <p class="subtitle">Data Science Engineer & Business Intelligence Analyst</p>
             <p class="bio">
                 Transforming complex retail and financial datasets into automated ETL pipelines, predictive machine learning models, and executive Power BI dashboards. Currently pursuing a Master's in Business Intelligence and AI Applied to Business.
             </p>
             <div class="links">
-                <a href="https://www.linkedin.com/in/jorge-isaac-barrantes-data/" target="_blank" class="btn btn-primary">LinkedIn Profile</a>
-                <a href="https://github.com/YORSH16" target="_blank" class="btn btn-outline">GitHub</a>
-                <a href="Jorge_Isaac_Barrantes_Data_Scientist_CV.pdf" download="Jorge_Isaac_Barrantes_CV.pdf" class="btn btn-outline">Download CV (PDF)</a>
-                <a href="mailto:jorgeisaacbarrantes@gmail.com" class="btn btn-outline">Contact Me</a>
+                <a href="https://www.linkedin.com/in/jorge-isaac-barrantes-data/" target="_blank" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    LinkedIn Profile
+                </a>
+                <a href="https://github.com/YORSH16" target="_blank" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5c.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34c-.46-1.16-1.11-1.47-1.11-1.47c-.91-.62.07-.6.07-.6c1 .07 1.53 1.03 1.53 1.03c.87 1.52 2.34 1.07 2.91.83c.09-.65.35-1.09.63-1.34c-2.22-.25-4.55-1.11-4.55-4.92c0-1.11.38-2 1.03-2.71c-.1-.25-.45-1.29.1-2.64c0 0 .84-.27 2.75 1.02c.79-.22 1.65-.33 2.5-.33c.85 0 1.71.11 2.5.33c1.91-1.29 2.75-1.02 2.75-1.02c.55 1.35.2 2.39.1 2.64c.65.71 1.03 1.6 1.03 2.71c0 3.82-2.34 4.66-4.57 4.91c.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+                    GitHub
+                </a>
+                <a href="Jorge_Isaac_Barrantes_Data_Scientist_CV.pdf" download="Jorge_Isaac_Barrantes_CV.pdf" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download CV (PDF)
+                </a>
+                <button type="button" id="copyEmailBtn" class="btn btn-outline" onclick="copyEmail()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    <span id="copyEmailText">Copy Email</span>
+                </button>
             </div>
         </header>
 
@@ -85,6 +281,7 @@
             <div class="projects-grid">
                 <article class="card">
                     <div>
+                        <span class="card-status">In Development</span>
                         <h3>Retail Demand Forecasting & Inventory Optimization</h3>
                         <p>Time-series and gradient boosting pipeline to predict SKU-level retail sales and optimize reorder points, minimizing stockouts and overstock costs.</p>
                         <div class="card-tags">
@@ -94,11 +291,14 @@
                             <span class="card-tag">Streamlit</span>
                         </div>
                     </div>
-                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                    <div class="card-footer">
+                        <a href="https://github.com/YORSH16" target="_blank" class="card-link">View Repository &rarr;</a>
+                    </div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <span class="card-status">Planned</span>
                         <h3>Automated Financial & Macroeconomic ETL Pipeline</h3>
                         <p>End-to-end automated workflow extracting exchange rate and market indicators via APIs, performing data quality validation, and feeding a live analytical dashboard.</p>
                         <div class="card-tags">
@@ -108,11 +308,14 @@
                             <span class="card-tag">Power BI</span>
                         </div>
                     </div>
-                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                    <div class="card-footer">
+                        <a href="https://github.com/YORSH16" target="_blank" class="card-link">View Repository &rarr;</a>
+                    </div>
                 </article>
 
                 <article class="card">
                     <div>
+                        <span class="card-status">Planned</span>
                         <h3>Credit Risk & Fraud Classification with Explainable AI</h3>
                         <p>Imbalanced classification model evaluating default risk in banking datasets, utilizing SMOTE resampling and SHAP values to explain feature impact to business stakeholders.</p>
                         <div class="card-tags">
@@ -122,58 +325,64 @@
                             <span class="card-tag">Jupyter</span>
                         </div>
                     </div>
-                    <a href="https://github.com/YORSH16" target="_blank" class="card-link">Repository Coming Soon &rarr;</a>
+                    <div class="card-footer">
+                        <a href="https://github.com/YORSH16" target="_blank" class="card-link">View Repository &rarr;</a>
+                    </div>
                 </article>
             </div>
         </section>
 
         <section id="experience">
             <h2>Experience</h2>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <span class="timeline-title">Business Intelligence Analyst</span>
-                    <span class="timeline-date">Jan 2025 – Present</span>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Business Intelligence Analyst</span>
+                        <span class="timeline-date">Jan 2025 – Present</span>
+                    </div>
+                    <div class="timeline-org">Samsung</div>
+                    <ul>
+                        <li>Developed and maintained automated ETL pipelines using Python and Power Query to clean, normalize, and integrate retail sales and inventory datasets.</li>
+                        <li>Designed interactive Power BI dashboards tracking KPIs, sell-in/sell-out trends, and inventory health to support executive decision-making.</li>
+                    </ul>
                 </div>
-                <div class="timeline-org">Samsung</div>
-                <ul>
-                    <li>Developed and maintained automated ETL pipelines using Python and Power Query to clean, normalize, and integrate retail sales and inventory datasets.</li>
-                    <li>Designed interactive Power BI dashboards tracking KPIs, sell-in/sell-out trends, and inventory health to support executive decision-making.</li>
-                </ul>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <span class="timeline-title">Banking Databases Intern</span>
-                    <span class="timeline-date">Sep 2022 – Nov 2022</span>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Banking Databases Intern</span>
+                        <span class="timeline-date">Sep 2022 – Nov 2022</span>
+                    </div>
+                    <div class="timeline-org">Babel</div>
+                    <ul>
+                        <li>Queried and structured core banking data using IBM AS400 and SQL to support financial reporting and data quality initiatives.</li>
+                    </ul>
                 </div>
-                <div class="timeline-org">Babel</div>
-                <ul>
-                    <li>Queried and structured core banking data using IBM AS400 and SQL to support financial reporting and data quality initiatives.</li>
-                </ul>
             </div>
         </section>
 
         <section id="education">
             <h2>Education & Languages</h2>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <span class="timeline-title">Master's in Business Intelligence and AI Applied to Business</span>
-                    <span class="timeline-date">Sep 2026 – Present</span>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Master's in Business Intelligence and AI Applied to Business</span>
+                        <span class="timeline-date">Sep 2026 – Present</span>
+                    </div>
+                    <div class="timeline-org">EUDE Business School, Madrid, Spain</div>
                 </div>
-                <div class="timeline-org">EUDE Business School, Madrid, Spain</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <span class="timeline-title">Bachelor's in Data Science Engineering</span>
-                    <span class="timeline-date">2021 – 2026</span>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Bachelor's in Data Science Engineering</span>
+                        <span class="timeline-date">2021 – 2026</span>
+                    </div>
+                    <div class="timeline-org">LEAD University, Costa Rica</div>
                 </div>
-                <div class="timeline-org">LEAD University, Costa Rica</div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-header">
-                    <span class="timeline-title">Data Analysis Technician</span>
-                    <span class="timeline-date">2020 – 2021</span>
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <span class="timeline-title">Data Analysis Technician</span>
+                        <span class="timeline-date">2020 – 2021</span>
+                    </div>
+                    <div class="timeline-org">Tecnológico de Costa Rica (TEC)</div>
                 </div>
-                <div class="timeline-org">Tecnológico de Costa Rica (TEC)</div>
             </div>
         </section>
 
@@ -197,5 +406,19 @@
             <p>&copy; 2026 Jorge Isaac Barrantes Rojas · Built & hosted for free with GitHub Pages</p>
         </footer>
     </div>
+
+    <script>
+        function copyEmail() {
+            navigator.clipboard.writeText('jorgeisaacbarrantes@gmail.com');
+            const btn = document.getElementById('copyEmailBtn');
+            const text = document.getElementById('copyEmailText');
+            btn.classList.add('btn-copied');
+            text.textContent = 'Email Copied!';
+            setTimeout(() => {
+                btn.classList.remove('btn-copied');
+                text.textContent = 'Copy Email';
+            }, 2500);
+        }
+    </script>
 </body>
-</html>m,
+</html>
